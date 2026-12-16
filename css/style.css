@@ -2399,7 +2399,7 @@ body::after {
 .card-other-courses {
   border-radius: .25rem;
   border: .0625rem solid #e5e8ed;
-  box-shadow: 0 5rem 5rem -1.25rem rgba(154,156,165,.08),0 1.875rem 1.5rem -.625rem rgba(154,156,165,.05),0 .75rem .625rem -.375rem rgba(154,156,165,.04),0 .25rem .25rem -.25rem rgba(30,33,44,.03);
+  box-shadow: 0 3.75rem 3.75rem -1.25rem rgba(154,156,165,.08),0 1.875rem 1.5rem -.625rem rgba(154,156,165,.05),0 .75rem .625rem -.375rem rgba(154,156,165,.04),0 .25rem .25rem -.25rem rgba(30,33,44,.03);
   transition: all .3s;
   display: flex
 }
@@ -2496,7 +2496,6 @@ body::after {
   row-gap: 1.25rem
 }
 .our-events__select-wrapper {
-  flex: 0 0 auto;
   display: flex;
   align-items: center;
   gap: .75rem
@@ -2513,7 +2512,6 @@ body::after {
   line-height: 1.6
 }
 .our-events__select-number-input {
-  flex: 0 0 4.5rem;
   display: flex;
   width: 4.5rem;
   min-height: 2.75rem;
@@ -2534,7 +2532,6 @@ body::after {
 }
 .our-events__search-input-wrapper {
   position: relative;
-  flex: 0 1 17.4375rem;
   display: flex;
   align-items: center;
   border-radius: .25rem;
@@ -5354,6 +5351,9 @@ body::after {
   .other-courses {
     padding-bottom: 11.5625rem
   }
+  .other-courses__nav-slider-wrapper:not(:last-child) {
+    margin-bottom: 3.75rem
+  }
   .other-courses__title-buttons:not(:last-child) {
     margin-bottom: 3.75rem
   }
@@ -5361,7 +5361,10 @@ body::after {
     margin-bottom: 3rem
   }
   .other-courses__slider {
-    margin-bottom: 3.75rem
+    margin-bottom: -3.75rem
+  }
+  .other-courses__slider {
+    padding-bottom: 3.75rem
   }
   .card-other-courses__image {
     flex-basis: 13.375rem
@@ -6514,11 +6517,17 @@ body::after {
   .other-courses {
     padding-bottom: 1.875rem
   }
+  .other-courses__nav-slider-wrapper:not(:last-child) {
+    margin-bottom: 1.875rem
+  }
   .other-courses__title-buttons:not(:last-child) {
     margin-bottom: 1.875rem
   }
   .other-courses__slider {
-    margin-bottom: 1.875rem
+    margin-bottom: -1.875rem
+  }
+  .other-courses__slider {
+    padding-bottom: 1.875rem
   }
   .card-other-courses__image {
     flex-basis: 10rem
@@ -7520,9 +7529,11 @@ body::after {
     display: flex;
     flex-wrap: wrap
   }
-  .our-events__form .our-events__search-input-wrapper,
   .our-events__form .our-events__select-wrapper {
-    flex-grow: 1
+    flex: 1 0 auto
+  }
+  .our-events__form .our-events__search-input-wrapper {
+    flex: 1 0 4.5rem
   }
 }
 @media (max-width:29.99875em) {
@@ -9304,23 +9315,43 @@ body::after {
     }
   }
   @supports (margin-bottom:clamp(1.875rem ,1.2367021277rem + 3.1914893617vw ,3.75rem)) {
-    .other-courses__title-buttons:not(:last-child) {
+    .other-courses__nav-slider-wrapper:not(:last-child) {
       margin-bottom: clamp(1.875rem ,1.2367021277rem + 3.1914893617vw ,3.75rem)
     }
   }
   @supports not (margin-bottom:clamp(1.875rem ,1.2367021277rem + 3.1914893617vw ,3.75rem)) {
-    .other-courses__title-buttons:not(:last-child) {
+    .other-courses__nav-slider-wrapper:not(:last-child) {
       margin-bottom: calc(1.875rem + 1.875*(100vw - 20rem)/ 58.75)
     }
   }
   @supports (margin-bottom:clamp(1.875rem ,1.2367021277rem + 3.1914893617vw ,3.75rem)) {
-    .other-courses__slider {
+    .other-courses__title-buttons:not(:last-child) {
       margin-bottom: clamp(1.875rem ,1.2367021277rem + 3.1914893617vw ,3.75rem)
     }
   }
   @supports not (margin-bottom:clamp(1.875rem ,1.2367021277rem + 3.1914893617vw ,3.75rem)) {
-    .other-courses__slider {
+    .other-courses__title-buttons:not(:last-child) {
       margin-bottom: calc(1.875rem + 1.875*(100vw - 20rem)/ 58.75)
+    }
+  }
+  @supports (margin-bottom:clamp(-3.75rem ,-1.2367021277rem + -3.1914893617vw ,-1.875rem)) {
+    .other-courses__slider {
+      margin-bottom: clamp(-3.75rem ,-1.2367021277rem + -3.1914893617vw ,-1.875rem)
+    }
+  }
+  @supports not (margin-bottom:clamp(-3.75rem ,-1.2367021277rem + -3.1914893617vw ,-1.875rem)) {
+    .other-courses__slider {
+      margin-bottom: calc(-1.875rem + -1.875*(100vw - 20rem)/ 58.75)
+    }
+  }
+  @supports (padding-bottom:clamp(1.875rem ,1.2367021277rem + 3.1914893617vw ,3.75rem)) {
+    .other-courses__slider {
+      padding-bottom: clamp(1.875rem ,1.2367021277rem + 3.1914893617vw ,3.75rem)
+    }
+  }
+  @supports not (padding-bottom:clamp(1.875rem ,1.2367021277rem + 3.1914893617vw ,3.75rem)) {
+    .other-courses__slider {
+      padding-bottom: calc(1.875rem + 1.875*(100vw - 20rem)/ 58.75)
     }
   }
   @supports (flex-basis:clamp(10rem ,8.8510638298rem + 5.7446808511vw ,13.375rem)) {
@@ -11289,7 +11320,7 @@ body::after {
     color: #ff3f3a
   }
   .card-other-courses:hover {
-    box-shadow: 0 5rem 5rem -1.25rem rgba(154,156,165,.3),0 1.875rem 1.5rem -.625rem rgba(154,156,165,.22),0 .75rem .625rem -.375rem rgba(154,156,165,.1),0 .25rem .25rem -.25rem rgba(30,33,44,.1)
+    box-shadow: 0 2.8125rem 2.8125rem -1.25rem rgba(154,156,165,.3),0 1.875rem 1.5rem -.625rem rgba(154,156,165,.22),0 .75rem .625rem -.375rem rgba(154,156,165,.1),0 .25rem .25rem -.25rem rgba(30,33,44,.1)
   }
   .our-events__search-button:hover {
     color: #424551
