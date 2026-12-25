@@ -421,7 +421,7 @@
     class Popup {
         constructor(options) {
             let config = {
-                logging: true,
+                logging: false,
                 init: true,
                 attributeOpenButton: "data-popup",
                 attributeCloseButton: "data-close",
@@ -735,7 +735,7 @@
         constructor(props, data = null) {
             let defaultConfig = {
                 init: true,
-                logging: true,
+                logging: false,
                 speed: 150
             };
             this.config = Object.assign(defaultConfig, props);
@@ -7937,55 +7937,38 @@
     }
     const da = new DynamicAdapt("max");
     da.init();
-    document.addEventListener("DOMContentLoaded", (function() {
-        const toggleButtonsSignUp = document.querySelectorAll(".sign-up__show-pass");
-        toggleButtonsSignUp.forEach((button => {
-            button.addEventListener("click", (function() {
-                const targetPasswordInput = button.closest(".sign-up__password-label-input").querySelector("input");
-                if (targetPasswordInput) if (targetPasswordInput.type === "password") {
-                    targetPasswordInput.type = "text";
-                    button.classList.add("show-pass--open");
-                } else {
-                    targetPasswordInput.type = "password";
-                    button.classList.remove("show-pass--open");
-                }
-            }));
+    document.addEventListener("DOMContentLoaded", (() => {
+        document.addEventListener("click", (function(e) {
+            const button = e.target.closest(".password-toggle");
+            if (!button) return;
+            const passwordContainer = button.closest(".sign-up__password-label-input, .sign-in__password-label-input");
+            const targetPasswordInput = passwordContainer.querySelector("input");
+            if (targetPasswordInput.type === "password") {
+                targetPasswordInput.type = "text";
+                button.classList.add("active");
+            } else {
+                targetPasswordInput.type = "password";
+                button.classList.remove("active");
+            }
         }));
         const signUpForm = document.querySelector(".sign-up__form");
         const passwordInputSignUp = document.getElementById("password-sign-up");
         const confirmPasswordInputSignUp = document.getElementById("confirm-password-sign-up");
-        if (signUpForm) signUpForm.addEventListener("submit", (function(e) {
-            if (passwordInputSignUp.value !== confirmPasswordInputSignUp.value) {
-                e.preventDefault();
-                confirmPasswordInputSignUp.focus();
-            }
-        }));
-        const toggleButtonsSignIn = document.querySelectorAll(".sign-in__show-pass");
-        toggleButtonsSignIn.forEach((button => {
-            button.addEventListener("click", (function() {
-                const targetPasswordInput = button.closest(".sign-in__password-label-input").querySelector("input");
-                if (targetPasswordInput) if (targetPasswordInput.type === "password") {
-                    targetPasswordInput.type = "text";
-                    button.classList.add("show-pass--open");
-                } else {
-                    targetPasswordInput.type = "password";
-                    button.classList.remove("show-pass--open");
-                }
+        if (signUpForm && passwordInputSignUp && confirmPasswordInputSignUp) {
+            const errorMessage = document.createElement("span");
+            errorMessage.classList.add("password-error");
+            errorMessage.textContent = "Passwords do not match";
+            errorMessage.hidden = true;
+            const passwordContainer = confirmPasswordInputSignUp.closest(".sign-up__password-label-input");
+            passwordContainer.insertAdjacentElement("afterend", errorMessage);
+            signUpForm.addEventListener("submit", (function(e) {
+                if (passwordInputSignUp.value !== confirmPasswordInputSignUp.value) {
+                    e.preventDefault();
+                    errorMessage.hidden = false;
+                    confirmPasswordInputSignUp.focus();
+                } else errorMessage.hidden = true;
             }));
-        }));
-        const toggleButtonsConfirmPass = document.querySelectorAll(".sign-up__confirm-pass");
-        toggleButtonsConfirmPass.forEach((button => {
-            button.addEventListener("click", (function() {
-                const targetPasswordInput = button.closest(".sign-up__password-label-input").querySelector("input");
-                if (targetPasswordInput) if (targetPasswordInput.type === "password") {
-                    targetPasswordInput.type = "text";
-                    button.classList.add("show-pass--open");
-                } else {
-                    targetPasswordInput.type = "password";
-                    button.classList.remove("show-pass--open");
-                }
-            }));
-        }));
+        }
         document.addEventListener("click", (function(e) {
             const targetElement = e.target;
             if (targetElement.closest(".copyright-footer__button")) window.scrollTo({
@@ -7994,67 +7977,59 @@
                 behavior: "smooth"
             });
         }));
-    }));
-    document.addEventListener("DOMContentLoaded", (() => {
-        const buttons = document.querySelectorAll(".online-courses__filter-button");
-        buttons.forEach((button => {
+        const coursesFilterButtons = document.querySelectorAll(".online-courses__filter-button");
+        coursesFilterButtons.forEach((button => {
             button.addEventListener("click", (() => {
-                buttons.forEach((btn => btn.classList.remove("_filter-button-active")));
+                coursesFilterButtons.forEach((btn => btn.classList.remove("_filter-button-active")));
                 button.classList.add("_filter-button-active");
                 button.getAttribute("data-filter");
             }));
         }));
-    }));
-    document.addEventListener("DOMContentLoaded", (() => {
-        const buttons = document.querySelectorAll(".our-blog__filter-button");
-        buttons.forEach((button => {
+        const blogFilterButtons = document.querySelectorAll(".our-blog__filter-button");
+        blogFilterButtons.forEach((button => {
             button.addEventListener("click", (() => {
-                buttons.forEach((btn => btn.classList.remove("our-blog-filter-button-active")));
+                blogFilterButtons.forEach((btn => btn.classList.remove("our-blog-filter-button-active")));
                 button.classList.add("our-blog-filter-button-active");
             }));
         }));
-    }));
-    document.addEventListener("DOMContentLoaded", (() => {
         const input = document.getElementById("our-events__input");
         if (input) input.addEventListener("input", (function() {
             if (this.value < 1) this.value = 1;
         }));
-    }));
-    const countdownElement = document.querySelector(".process__discount-countdown");
-    if (countdownElement) {
-        let targetDate = new Date(countdownElement.getAttribute("data-target"));
-        if (!isNaN(targetDate.getTime())) {
-            function updateCountdown() {
-                const now = new Date;
-                let timeDifference = targetDate - now;
-                if (timeDifference <= 0) {
-                    targetDate.setFullYear(targetDate.getFullYear() + 1);
-                    timeDifference = targetDate - now;
-                }
-                const days = String(Math.floor(timeDifference / (1e3 * 60 * 60 * 24))).padStart(2, "0");
-                const hours = String(Math.floor(timeDifference % (1e3 * 60 * 60 * 24) / (1e3 * 60 * 60))).padStart(2, "0");
-                const minutes = String(Math.floor(timeDifference % (1e3 * 60 * 60) / (1e3 * 60))).padStart(2, "0");
-                const seconds = String(Math.floor(timeDifference % (1e3 * 60) / 1e3)).padStart(2, "0");
+        const countdownElement = document.querySelector(".process__discount-countdown");
+        if (countdownElement) {
+            let targetDate = new Date(countdownElement.dataset.target);
+            if (!isNaN(targetDate.getTime())) {
                 const daysElement = countdownElement.querySelector("#days");
                 const hoursElement = countdownElement.querySelector("#hours");
                 const minutesElement = countdownElement.querySelector("#minutes");
                 const secondsElement = countdownElement.querySelector("#seconds");
-                if (daysElement) daysElement.textContent = days;
-                if (hoursElement) hoursElement.textContent = hours;
-                if (minutesElement) minutesElement.textContent = minutes;
-                if (secondsElement) secondsElement.textContent = seconds;
+                function updateCountdown() {
+                    const now = new Date;
+                    let timeDifference = targetDate - now;
+                    if (timeDifference <= 0) {
+                        targetDate.setFullYear(targetDate.getFullYear() + 1);
+                        timeDifference = targetDate - now;
+                    }
+                    const days = String(Math.floor(timeDifference / (1e3 * 60 * 60 * 24))).padStart(2, "0");
+                    const hours = String(Math.floor(timeDifference % (1e3 * 60 * 60 * 24) / (1e3 * 60 * 60))).padStart(2, "0");
+                    const minutes = String(Math.floor(timeDifference % (1e3 * 60 * 60) / (1e3 * 60))).padStart(2, "0");
+                    const seconds = String(Math.floor(timeDifference % (1e3 * 60) / 1e3)).padStart(2, "0");
+                    if (daysElement) daysElement.textContent = days;
+                    if (hoursElement) hoursElement.textContent = hours;
+                    if (minutesElement) minutesElement.textContent = minutes;
+                    if (secondsElement) secondsElement.textContent = seconds;
+                }
+                updateCountdown();
+                setInterval(updateCountdown, 1e3);
             }
-            setInterval(updateCountdown, 1e3);
-            updateCountdown();
         }
-    }
-    document.querySelectorAll(".spollers__item").forEach((details => {
-        const title = details.querySelector(".spollers__title");
-        details.addEventListener("toggle", (() => {
-            if (details.open) title.classList.add("is-open"); else title.classList.remove("is-open");
+        document.querySelectorAll(".spollers__item").forEach((details => {
+            const title = details.querySelector(".spollers__title");
+            details.addEventListener("toggle", (() => {
+                if (details.open) title.classList.add("is-open"); else title.classList.remove("is-open");
+            }));
         }));
-    }));
-    document.addEventListener("DOMContentLoaded", (() => {
         const listButton = document.querySelector(".our-events__select-button._icon-list");
         const gridButton = document.querySelector(".our-events__select-button._icon-grid");
         const container = document.querySelector(".our-events__items");
@@ -8086,10 +8061,10 @@
             }));
             activeButton.classList.add("our-events__select-button--active");
         }
-    }));
-    const links = document.querySelectorAll(".menu__link");
-    links.forEach((link => {
-        if (link.href === window.location.href) link.classList.add("menu__link--active");
+        const links = document.querySelectorAll(".menu__link");
+        links.forEach((link => {
+            if (link.href === window.location.href) link.classList.add("menu__link--active");
+        }));
     }));
     window["FLS"] = true;
     isWebp();

@@ -476,6 +476,14 @@ body::after {
 .lock .popup__content {
   visibility: visible
 }
+.password-error {
+  display: block;
+  color: #e53935;
+  font-size: .75rem
+}
+.password-error[hidden] {
+  display: none
+}
 .sign-in__content,
 .sign-up__content {
   border-radius: .25rem;
@@ -541,24 +549,6 @@ body::after {
   display: grid;
   gap: .5rem
 }
-.sign-in__confirm-pass,
-.sign-in__show-pass,
-.sign-up__confirm-pass,
-.sign-up__show-pass {
-  position: absolute;
-  bottom: .75rem;
-  right: .9375rem
-}
-.sign-in__confirm-pass::before,
-.sign-in__show-pass::before,
-.sign-up__confirm-pass::before,
-.sign-up__show-pass::before {
-  content: "";
-  width: 1rem;
-  height: 1rem;
-  background: url(../img/sign-in/eye-open.svg) 0 0/100% no-repeat;
-  transition: color .3s
-}
 .sign-in__checkbox-link,
 .sign-up__checkbox-link {
   display: flex;
@@ -623,32 +613,39 @@ body::after {
 .sign-up__social-list a {
   font-size: 1.25rem
 }
+.password-toggle {
+  position: absolute;
+  bottom: .75rem;
+  right: .9375rem;
+  width: 1rem;
+  height: 1rem
+}
+.password-toggle::after,
+.password-toggle::before {
+  content: "";
+  width: 100%;
+  height: 100%;
+  transition: opacity .3s
+}
+.password-toggle::before {
+  display: none;
+  background: url(../img/sign-in/eye-closed.svg) 0 0/100% no-repeat
+}
+.password-toggle::after {
+  background: url(../img/sign-in/eye-open.svg) 0 0/100% no-repeat
+}
+.password-toggle.active::before {
+  display: block
+}
+.password-toggle.active::after {
+  display: none
+}
 .sign-in__pass-button {
   color: #ff3f3a;
   text-align: right;
   font-size: .875rem;
   transition: color .3s;
   line-height: 1.5
-}
-.show-pass--open {
-  position: absolute;
-  bottom: .75rem;
-  right: .9375rem
-}
-.show-pass--open::before {
-  display: none;
-  content: "";
-  width: 1rem;
-  height: 1rem;
-  background: url(../img/sign-in/eye-open.svg) 0 0/100% no-repeat;
-  transition: color .3s
-}
-.show-pass--open::after {
-  content: "";
-  width: 1rem;
-  height: 1rem;
-  background: url(../img/sign-in/eye-closed.svg) 0 0/100% no-repeat;
-  transition: color .3s
 }
 .discount-label-input {
   display: grid;
@@ -2164,6 +2161,13 @@ body::after {
   color: #1e212c;
   font-weight: 700;
   line-height: 1.3
+}
+.process__discount-countdown.promotion-expired {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: red;
+  text-align: center;
+  text-transform: uppercase
 }
 .process__countdown-item {
   display: flex;
